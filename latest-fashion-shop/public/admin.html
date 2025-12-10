@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Admin - Latest Fashion Wear</title>
+<style>body{font-family:Arial;padding:20px;background:#f6f8fb}form{max-width:700px;margin:auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,0.08)}input,button{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ddd}button{background:#111;color:#fff;border:0}</style>
+</head><body>
+<h2 style="text-align:center">Admin - Payment Receiving Details</h2>
+<form id="adminForm">
+  <input name="password" type="password" placeholder="Admin password (server ADMIN_PASSWORD)" required />
+  <input name="bankName" placeholder="I&M BANK"/>
+  <input name="bankAccount" placeholder="00104360646150"/>
+  <input name="accountHolder" placeholder="KIBET BRIAN"/>
+   <input name="cryptoAddress" placeholder="ERC20 wallet address (TJiUNoA7pTQXeiQZ3uqoCod31iGGdiJa5b)"/>
+  <button type="submit">Save (encrypted on server)</button>
+</form>
+<script>
+document.getElementById('adminForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const body = Object.fromEntries(fd.entries());
+  const res = await fetch('/admin/save', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  const data = await res.json();
+  if(data.ok) alert('Saved securely on server'); else alert('Error: ' + JSON.stringify(data));
+});
+</script>
+</body></html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Latest Fashion Wear</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#0b6cff;--muted:#7a7a85;--card:#fff;--bg:#f7f8fb}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,#fbfcfe,#f1f4fb);color:#0b1726}
+.hero{min-height:42vh;display:flex;align-items:center;justify-content:center;position:relative;border-bottom-left-radius:48px;border-bottom-right-radius:48px;margin-bottom:24px;overflow:hidden}
+.stripe-bg{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0b4b2e 0 40px,#13824a 40px 80px,#b31b1b 80px 140px);transform:rotate(-3deg) scale(1.1);opacity:0.95}
+.hero-inner{position:relative;z-index:2;max-width:1200px;padding:44px 28px;display:flex;gap:28px;align-items:center;justify-content:space-between}
+.brand{color:white;text-shadow:0 6px 22px rgba(0,0,0,0.45)}
+.brand h1{margin:0;font-size:clamp(28px,6vw,56px);font-weight:800;letter-spacing:-1px}
+.brand p{margin:10px 0 0 0;font-size:clamp(12px,2.2vw,16px);opacity:0.95;font-weight:500}
+.btn{background:var(--card);color:#111;border-radius:12px;padding:12px 18px;font-weight:600;cursor:pointer;border:0}
+.wrap{max-width:1200px;margin:0 auto;padding:20px}
+.layout{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+@media (max-width:980px){.layout{grid-template-columns:1fr;padding:0 12px}.hero-inner{flex-direction:column;align-items:flex-start}}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.product{background:linear-gradient(180deg,#fff,#fbfdff);border-radius:14px;padding:14px;box-shadow:0 10px 30px rgba(12,18,30,0.08);display:flex;flex-direction:column;gap:8px}
+.product img{width:100%;height:170px;object-fit:cover;border-radius:10px}
+.product h3{margin:0;font-size:1.05rem}
+.product .meta{color:var(--muted);font-size:0.92rem;display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.cart{background:linear-gradient(180deg,#ffffff,#fbfbff);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(12,18,30,0.08);position:sticky;top:22px;height:fit-content}
+.note{font-size:0.86rem;color:var(--muted);margin-top:12px}
+.badge{display:inline-block;background:rgba(255,255,255,0.14);color:white;padding:6px 10px;border-radius:999px;font-weight:600;font-size:0.86rem}
+.payment-buttons{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.payment-buttons button{padding:12px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+.pay-fw{background:#0066ff;color:white}
+.pay-bp{background:#1f8cf3;color:white}
+.footer{margin-top:28px;color:var(--muted);font-size:0.85rem;text-align:center}
+</style>
+</head>
+<body>
+<section class="hero" role="banner" aria-label="Hero — Latest Fashion Wear">
+  <div class="stripe-bg" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="brand">
+      <div class="badge">Latest Fashion</div>
+      <h1>Latest Fashion Wear</h1>
+      <p>Curated contemporary styles — global shipping, international card & crypto payments.</p>
+    </div>
+    <div>
+      <button class="btn" id="shop-now">Shop Now</button>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" role="main">
+  <div class="layout">
+    <section>
+      <header style="display:flex;justify-content:space-between;align-items:end;margin-bottom:14px">
+        <div><h2 style="margin:0;font-size:1.25rem">Featured Picks</h2><p class="note" style="margin:6px 0 0 0">Handpicked modern essentials.</p></div>
+        <div style="display:flex;gap:10px;align-items:center"><label style="color:var(--muted);font-size:0.9rem">Sort</label>
+          <select id="sort" style="padding:8px;border-radius:8px;border:1px solid #eef2ff">
+            <option value="popular">Most popular</option>
+            <option value="new">New arrivals</option>
+            <option value="price_asc">Price: low to high</option>
+          </select></div>
+      </header>
+      <div class="card-grid" id="products"></div>
+    </section>
+
+    <aside class="cart" aria-labelledby="cart-heading">
+      <h3 id="cart-heading" style="margin:0 0 12px 0">Your Cart</h3>
+      <div id="cart-items"><div style="color:var(--muted)">No items yet — add something you love 💖</div></div>
+      <div class="note">Payments handled by Stripe / Flutterwave / Binance Pay. Card details are never stored on this site.</div>
+      <div class="payment-buttons">
+        <button class="pay-fw" id="payFlutterwave">Pay with Flutterwave (Card / M-Pesa / Bank)</button>
+        <button class="pay-bp" id="payBinance">Pay with Binance Pay (Crypto)</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="footer">© <span id="year"></span> Latest Fashion Wear — All rights reserved.</footer>
+</main>
+
+<script>
+const PRODUCTS = [
+  { id:'p-1', name:'Signature Oversized Tee', desc:'Premium cotton, relaxed fit', price_cents:4200, currency:'USD', img:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=1200&q=60' },
+  { id:'p-2', name:'Tailored Trench Coat', desc:'Water-resistant, modern cut', price_cents:15900, currency:'USD', img:'https://images.unsplash.com/photo-1520975917556-3d3a1e3a67d8?auto=format&fit=crop&w=1200&q=60' },
+  { id:'p-3', name:'Minimalist Sneakers', desc:'Lightweight with molded sole', price_cents:8900, currency:'USD', img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=60' },
+  { id:'p-4', name:'Slim Fit Jeans', desc:'Stretch denim, dark wash', price_cents:7200, currency:'USD', img:'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=60' },
+  { id:'p-5', name:'Cashmere Scarf', desc:'Ultra soft, winter essential', price_cents:6500, currency:'USD', img:'https://images.unsplash.com/photo-1514995669114-5c2f36f6b0b1?auto=format&fit=crop&w=1200&q=60' },
+];
+
+const cart = {};
+
+function formatMoney(cents,currency='USD'){ return new Intl.NumberFormat('en-US',{style:'currency',currency}).format(cents/100); }
+function renderProducts(list = PRODUCTS){
+  const root = document.getElementById('products'); root.innerHTML='';
+  list.forEach(p=>{ const el=document.createElement('article'); el.className='product'; el.innerHTML=`
+    <img src="${p.img}" alt="${p.name}">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>${p.name}</h3><div style="font-weight:700">${formatMoney(p.price_cents,p.currency)}</div>
+    </div>
+    <div class="meta"><div>${p.desc}</div><button data-id="${p.id}" class="btn" style="padding:8px 10px;font-size:0.9rem">Add</button></div>
+  `; root.appendChild(el); });
+}
+function renderCart(){ const container=document.getElementById('cart-items'); container.innerHTML=''; const items=Object.values(cart); if(items.length===0){ container.innerHTML='<div style="color:var(--muted)">No items yet — add something you love 💖</div>'; return; } let total=0; items.forEach(it=>{ total += it.price_cents*it.qty; const row=document.createElement('div'); row.className='line'; row.style.padding='8px 0'; row.innerHTML=`
+    <div><div style="font-weight:700">${it.name} <small style="font-weight:500;color:var(--muted)">x${it.qty}</small></div>
+    <div style="color:var(--muted);font-size:0.92rem">${formatMoney(it.price_cents,it.currency)}</div></div>
+    <div style="text-align:right"><div style="font-weight:700">${formatMoney(it.price_cents*it.qty,it.currency)}</div></div>
+  `; container.appendChild(row); }); document.getElementById('year').textContent=new Date().getFullYear(); }
+function addToCart(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p) return; if(!cart[id]) cart[id]={...p, qty:0}; cart[id].qty+=1; renderCart(); }
+document.addEventListener('click',(e)=>{ if(e.target.matches('.product button')) addToCart(e.target.dataset.id); });
+renderProducts(); renderCart(); document.getElementById('shop-now').addEventListener('click',()=>document.getElementById('products').scrollIntoView({behavior:'smooth'}));
+
+// Payment handlers (calls server endpoints)
+document.getElementById('payFlutterwave').addEventListener('click', async ()=>{
+  const items = Object.values(cart);
+  if(items.length===0){ alert('Cart empty'); return; }
+  const amount = (items.reduce((s,i)=>s+i.price_cents*i.qty,0))/100;
+  const body = { amount: amount, currency: 'KES', customer: { email: 'customer@example.com', name: 'Customer Name' } };
+  try {
+    const res = await fetch('/pay/flutterwave', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+    const data = await res.json();
+    if(data && data.status === 'success' && data.data && data.data.link){ window.location = data.data.link; }
+    else { console.error('Flutterwave response', data); alert('Could not create Flutterwave payment. See console.'); }
+  } catch(err){ console.error(err); alert('Error creating payment'); }
+});
+
+document.getElementById('payBinance').addEventListener('click', async ()=>{
+  const items = Object.values(cart);
+  if(items.length===0){ alert('Cart empty'); return; }
+  const amount = (items.reduce((s,i)=>s+i.price_cents*i.qty,0))/100;
+  const body = { amount: amount, currency: 'USDT', buyer: { name: 'Customer', email: 'customer@example.com' } };
+  try {
+    const res = await fetch('/binancepay/create-order', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+    const data = await res.json();
+    if(data && (data.status === 'SUCCESS' || data.status === 'success') && data.data){
+      const url = data.data.universalUrl || data.data.qrCode || data.data.prepayId || data.data.orderUrl;
+      if(url) window.location = url; else { console.log('Binance data', data); alert('Order created — open Binance Pay via returned data.'); }
+    } else { console.error('Binance response', data); alert('Could not create Binance Pay order.'); }
+  } catch(err){ console.error(err); alert('Error creating Binance order'); }
+});
+</script>
+</body>
+</html>
